@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radhika Wagh — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f5f5f3;
+    --color-bg-success: #eaf3de;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #666660;
+    --color-text-tertiary: #999994;
+    --color-text-success: #3b6d11;
+    --color-text-info: #185fa5;
+    --color-border: rgba(0,0,0,0.12);
+    --color-border-hover: rgba(0,0,0,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #1c1c1a;
+      --color-bg-secondary: #252523;
+      --color-bg-success: #173404;
+      --color-text-primary: #f0ede8;
+      --color-text-secondary: #a8a59e;
+      --color-text-tertiary: #6e6c67;
+      --color-text-success: #c0dd97;
+      --color-text-info: #85b7eb;
+      --color-border: rgba(255,255,255,0.12);
+      --color-border-hover: rgba(255,255,255,0.25);
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+  .hero { border-bottom: 0.5px solid var(--color-border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .hero-name { font-size: 32px; font-weight: 500; letter-spacing: -0.5px; }
+  .hero-title { font-size: 15px; color: var(--color-text-secondary); margin-top: 5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag { font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 0.5px solid var(--color-border); color: var(--color-text-secondary); font-family: 'DM Mono', monospace; }
+
+  .visa-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--color-bg-success); border-radius: var(--radius-md); margin-top: 14px; }
+  .visa-badge { font-size: 11px; font-family: 'DM Mono', monospace; padding: 3px 8px; background: rgba(59,109,17,0.15); color: var(--color-text-success); border-radius: 10px; white-space: nowrap; }
+  .visa-text { font-size: 12px; color: var(--color-text-success); }
+
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 1rem; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .metric-card { background: var(--color-bg-secondary); border-radius: var(--radius-md); padding: 1rem; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .metric-value { font-size: 26px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 3px; }
+
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem; }
+  .chart-card { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .chart-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .chart-sub { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 12px; }
+  .chart-wrap { position: relative; width: 100%; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 11px; color: var(--color-text-secondary); }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+
+  .full-chart-card { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 2rem; }
+
+  .impact-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .impact-label { font-size: 12px; color: var(--color-text-secondary); min-width: 150px; }
+  .bar-track { flex: 1; height: 6px; background: var(--color-bg-secondary); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .impact-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--color-text-tertiary); min-width: 60px; text-align: right; }
+
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem; }
+  .project-card { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem; transition: border-color 0.15s, transform 0.15s; cursor: default; }
+  .project-card:hover { border-color: var(--color-border-hover); transform: translateY(-1px); }
+  .project-tag { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--color-text-info); margin-bottom: 8px; }
+  .project-title { font-size: 14px; font-weight: 500; margin-bottom: 7px; }
+  .project-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 12px; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tool-pill { font-size: 10px; font-family: 'DM Mono', monospace; padding: 2px 7px; background: var(--color-bg-secondary); border-radius: 10px; color: var(--color-text-secondary); }
+
+  .contact-bar { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 1.5rem; border-top: 0.5px solid var(--color-border); }
+  .contact-item { font-size: 13px; color: var(--color-text-secondary); }
+  .contact-item a { color: var(--color-text-info); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .charts-row, .projects-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-name">Radhika Wagh</div>
+    <div class="hero-title">Solutions Consultant &nbsp;·&nbsp; GTM Strategy &nbsp;·&nbsp; Sales Enablement &nbsp;·&nbsp; Strategic Partnerships</div>
+    <div class="tags">
+      <span class="tag">4+ yrs Infosys</span>
+      <span class="tag">190+ enterprise deals</span>
+      <span class="tag">Fortune 500 clients</span>
+      <span class="tag">MS Marketing Intelligence · USF 2026</span>
+      <span class="tag">ServiceNow CSA · HRSD · ITIL v4</span>
+    </div>
+    <div class="visa-bar">
+      <span class="visa-badge">Work Authorized</span>
+      <span class="visa-text">F-1 OPT STEM (3 yrs from Jul 2026) &nbsp;·&nbsp; H-1B I-140 in process &nbsp;·&nbsp; Spouse on H-1B at Marvell</span>
+    </div>
+  </div>
+
+  <div class="section-label">Career Impact</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Deal portfolio</div>
+      <div class="metric-value">190+</div>
+      <div class="metric-sub">concurrent engagements</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Largest deal</div>
+      <div class="metric-value">&gt;$100M</div>
+      <div class="metric-sub">TCV, sole consultant</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Pipeline lift</div>
+      <div class="metric-value">45%</div>
+      <div class="metric-sub">conversion increase</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">New partnerships</div>
+      <div class="metric-value">5+</div>
+      <div class="metric-sub">&gt;$100M TCV each</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-title">Industry vertical coverage</div>
+      <div class="chart-sub">Enterprise engagements by sector</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD;"></span>BFSI</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1D9E75;"></span>Retail</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#EF9F27;"></span>Energy</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#D85A30;"></span>Other</span>
+      </div>
+      <div class="chart-wrap" style="height:180px;"><canvas id="c1"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Engagement type breakdown</div>
+      <div class="chart-sub">Presales activities across portfolio</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#534AB7;"></span>RFP/RFI/RFQ</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD;"></span>Demos & POCs</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#1D9E75;"></span>Strategy</span>
+      </div>
+      <div class="chart-wrap" style="height:180px;"><canvas id="c2"></canvas></div>
+    </div>
+  </div>
+
+  <div class="full-chart-card">
+    <div class="chart-title">Skills proficiency</div>
+    <div class="chart-sub" style="margin-bottom:1rem;">Across presales, analytics, and GTM functions</div>
+    <div class="impact-row"><span class="impact-label">Presales / solution consulting</span><div class="bar-track"><div class="bar-fill" id="b1" style="width:0%;background:#534AB7;"></div></div><span class="impact-num">Expert</span></div>
+    <div class="impact-row"><span class="impact-label">Executive presentations</span><div class="bar-track"><div class="bar-fill" id="b2" style="width:0%;background:#534AB7;"></div></div><span class="impact-num">Expert</span></div>
+    <div class="impact-row"><span class="impact-label">RFP / bid management</span><div class="bar-track"><div class="bar-fill" id="b3" style="width:0%;background:#534AB7;"></div></div><span class="impact-num">Expert</span></div>
+    <div class="impact-row"><span class="impact-label">GTM strategy & enablement</span><div class="bar-track"><div class="bar-fill" id="b4" style="width:0%;background:#378ADD;"></div></div><span class="impact-num">Advanced</span></div>
+    <div class="impact-row"><span class="impact-label">SQL & data analysis</span><div class="bar-track"><div class="bar-fill" id="b5" style="width:0%;background:#378ADD;"></div></div><span class="impact-num">Advanced</span></div>
+    <div class="impact-row"><span class="impact-label">Tableau / R / Python</span><div class="bar-track"><div class="bar-fill" id="b6" style="width:0%;background:#378ADD;"></div></div><span class="impact-num">Advanced</span></div>
+    <div class="impact-row"><span class="impact-label">AI tools & prompt engineering</span><div class="bar-track"><div class="bar-fill" id="b7" style="width:0%;background:#1D9E75;"></div></div><span class="impact-num">Proficient</span></div>
+    <div class="impact-row"><span class="impact-label">ServiceNow (CSA · HRSD)</span><div class="bar-track"><div class="bar-fill" id="b8" style="width:0%;background:#1D9E75;"></div></div><span class="impact-num">Certified</span></div>
+  </div>
+
+  <div class="section-label">Featured Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-tag">Campaign Analytics · B2B SaaS</div>
+      <div class="project-title">Snapchat × Progressive Insurance — ROI Measurement</div>
+      <div class="project-desc">Measured brand lift and campaign ROI using exposed vs. control methodology. Segmented 50K+ user cohorts by demographics, benchmarked against industry norms, and built executive-ready dashboards for client stakeholders.</div>
+      <div class="project-tools">
+        <span class="tool-pill">Tableau</span>
+        <span class="tool-pill">R</span>
+        <span class="tool-pill">SQL</span>
+        <span class="tool-pill">Cohort Analysis</span>
+        <span class="tool-pill">Statistical Testing</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Behavioral Analytics · Predictive Modeling</div>
+      <div class="project-title">Airbnb SF — Host Performance Analysis</div>
+      <div class="project-desc">Applied multiple regression to identify true revenue drivers for SF hosts. Challenged initial assumptions through hypothesis testing, uncovered non-obvious drivers of performance, and translated findings into strategic recommendations.</div>
+      <div class="project-tools">
+        <span class="tool-pill">R</span>
+        <span class="tool-pill">SQL</span>
+        <span class="tool-pill">Multiple Regression</span>
+        <span class="tool-pill">Hypothesis Testing</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">GTM Strategy · Digital Analytics</div>
+      <div class="project-title">SF Nonprofit — Digital Growth Strategy</div>
+      <div class="project-desc">Full GTM redesign from competitive audit to execution. Built SEO/SEM tracking infrastructure, defined KPIs, developed persona-specific messaging, and drove measurable lift in organic reach and audience engagement.</div>
+      <div class="project-tools">
+        <span class="tool-pill">Google Analytics</span>
+        <span class="tool-pill">SEMrush</span>
+        <span class="tool-pill">SQL</span>
+        <span class="tool-pill">Content Strategy</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-tag">Enterprise Presales · Value Engineering</div>
+      <div class="project-title">Fortune 500 — $100M+ Deal, Sole Consultant</div>
+      <div class="project-desc">Sole presales consultant on Infosys' largest active deal. Led discovery, architected the solution narrative, built the business case, coordinated 8 internal functions, and drove deal to close in a competitive process.</div>
+      <div class="project-tools">
+        <span class="tool-pill">Value Engineering</span>
+        <span class="tool-pill">RFP Response</span>
+        <span class="tool-pill">Executive Storytelling</span>
+        <span class="tool-pill">POC Design</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <span class="contact-item">rwagh@dons.usfca.edu</span>
+    <span class="contact-item">(669) 264-7714</span>
+    <span class="contact-item"><a href="https://linkedin.com/in/radhikawagh" target="_blank">linkedin.com/in/radhikawagh</a></span>
+    <span class="contact-item">San Francisco, CA</span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById('c1'), {
+    type: 'doughnut',
+    data: {
+      labels: ['BFSI', 'Retail', 'Energy', 'Other'],
+      datasets: [{ data: [45, 30, 15, 10], backgroundColor: ['#378ADD','#1D9E75','#EF9F27','#D85A30'], borderWidth: 0, hoverOffset: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '65%' }
+  });
+
+  new Chart(document.getElementById('c2'), {
+    type: 'bar',
+    data: {
+      labels: ['RFP / RFI / RFQ', 'Demos & POCs', 'Strategy & Enablement'],
+      datasets: [{ data: [75, 65, 50], backgroundColor: ['#534AB7','#378ADD','#1D9E75'], borderRadius: 4, borderWidth: 0 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { display: false }, border: { display: false } },
+        y: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 11 }, color: '#888780' } }
+      }
+    }
+  });
+
+  const bars = [
+    { id: 'b1', w: 95 }, { id: 'b2', w: 93 }, { id: 'b3', w: 92 },
+    { id: 'b4', w: 78 }, { id: 'b5', w: 75 }, { id: 'b6', w: 72 },
+    { id: 'b7', w: 68 }, { id: 'b8', w: 82 }
+  ];
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      bars.forEach(b => {
+        const el = document.getElementById(b.id);
+        if (el) el.style.width = b.w + '%';
+      });
+    }, 200);
+  });
+</script>
+</body>
+</html>
